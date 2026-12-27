@@ -1,0 +1,3 @@
+Petunjuk: Konversi deretan Hexadecimal berikut ke ASCII, lalu bungkus dengan Kaliber{...}
+
+62 34 6b 73 30 5f 6d 34 6c 34 6e 67

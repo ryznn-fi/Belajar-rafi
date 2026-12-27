@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaliber Lab — Belajar &amp; Latihan CTF Cybersecurity</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Modul CTF">
+      <div class="sidebar-brand">
+        <div class="brand-mark">K{}</div>
+        <div class="brand-text">
+          <h1>Kaliber Lab</h1>
+          <span>CTF 2027 · Interactive Dojo</span>
+        </div>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-meta">
+          <span id="sidebarRank" class="progress-rank">Pemula</span>
+          <span id="sidebarXP" class="progress-xp">0 XP</span>
+        </div>
+        <div class="progress-track">
+          <div id="sidebarProgressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-sub">
+          <span id="sidebarSolved">0 / 18 Latihan</span>
+          <span id="sidebarSteps">0 / 24 Langkah</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">Utama</div>
+        <button class="nav-btn active" data-route="home">
+          <span class="nav-num">00</span>
+          <span class="nav-label">Beranda &amp; Roadmap</span>
+        </button>
+
+        <div class="nav-group-label">6 Kategori CTF Kaliber</div>
+        <div id="moduleNavList"></div>
+
+        <div class="nav-group-label">Alat &amp; Evaluasi</div>
+        <button class="nav-btn" data-route="toolkit">
+          <span class="nav-num">TL</span>
+          <span class="nav-label">Decoder &amp; File Inspector</span>
+        </button>
+        <button class="nav-btn" data-route="quiz">
+          <span class="nav-num">QZ</span>
+          <span class="nav-label">Kuis Konsep (12 Soal)</span>
+          <span class="nav-badge" id="quizNavBadge">0/12</span>
+        </button>
+        <button class="nav-btn" data-route="cheatsheet">
+          <span class="nav-num">CS</span>
+          <span class="nav-label">Cheatsheet Ringkas</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-note">
+          Edukasi legal &amp; defensif berbasis 6 materi <strong>CTF Kaliber 2027 · UMM</strong>. Progres tersimpan otomatis di browser.
+        </div>
+        <div class="btn-reset-wrap" id="resetWrap">
+          <button type="button" class="btn-ghost-sm" id="resetAskBtn">Reset Progres</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="mobile-topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="brand-mark" style="width:32px;height:32px;font-size:13px;">K{}</div>
+          <strong style="font-size:15px;">Kaliber Lab</strong>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰ Menu</button>
+      </header>
+
+      <main class="content-container" id="appRoot">
+        <!-- Dynamic views injected by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/hash.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/labs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Web 03 — Panel Validasi Sisi Klien</title>
+  <style>
+    body {
+      margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #101113; color: #f2efe9; min-height: 100vh;
+      display: grid; place-items: center; padding: 24px;
+    }
+    .card {
+      max-width: 560px; width: 100%; background: #1d2024;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 30px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block; font-family: Consolas, monospace; font-size: 11px;
+      color: #f06449; background: rgba(240,100,73,0.15); border: 1px solid rgba(240,100,73,0.4);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; font-weight: 700;
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p { color: #b4b0a8; line-height: 1.6; font-size: 14.5px; }
+    .form-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    label { font-size: 13px; color: #b4b0a8; }
+    input[type="text"] {
+      background: #0d0f12; border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px; padding: 10px 12px; color: #fff; font-family: Consolas, monospace;
+    }
+    button {
+      background: #f06449; color: #fff; border: none; border-radius: 8px;
+      padding: 11px 16px; font-weight: 700; cursor: pointer;
+    }
+    .result {
+      margin-top: 14px; padding: 12px; border-radius: 8px; font-family: Consolas, monospace;
+      font-size: 13px; background: #0c0d0f; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .hint {
+      margin-top: 16px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(245,185,66,0.1); border: 1px solid rgba(245,185,66,0.3);
+      font-family: Consolas, monospace; font-size: 12px; color: #f5b942;
+    }
+    a { color: #6ee787; display: inline-block; margin-top: 18px; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">LAB WEB 03 · STANDALONE</span>
+    <h1>Portal Klaim Sertifikat</h1>
+    <p>
+      Hanya akun dengan peran <code>admin</code> yang diizinkan mengambil token.
+      Secara bawaan, formulir ini memiliki parameter tersembunyi <code>role="guest"</code>.
+    </p>
+    <form id="claimForm" class="form-row">
+      <label for="username">Nama Peserta</label>
+      <input type="text" id="username" value="peserta_umm" />
+      <!-- Parameter tersembunyi: inspeksi di DevTools -> Elements -->
+      <input type="hidden" id="roleField" name="role" value="guest" />
+      <button type="submit">Cek Hak Akses</button>
+    </form>
+    <div id="result" class="result">Menunggu pemeriksaan...</div>
+    <div class="hint">
+      Tips: Buka <strong>F12 → Elements</strong>, temukan input tersembunyi <code>#roleField</code>,
+      ubah nilainya dari <code>guest</code> menjadi <code>admin</code>, lalu klik tombol lagi!
+      Di aplikasi nyata, validasi peran WAJIB dilakukan di server.
+    </div>
+    <a href="../../index.html">← Kembali ke Kaliber Lab</a>
+  </main>
+
+  <script>
+    const codes = [75,97,108,105,98,101,114,123,99,108,49,51,110,116,95,118,52,108,49,100,52,116,49,48,110,95,108,51,109,52,104,125];
+    document.getElementById('claimForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const role = document.getElementById('roleField').value.trim().toLowerCase();
+      const out = document.getElementById('result');
+      if (role === 'admin') {
+        const flag = String.fromCharCode(...codes);
+        out.style.color = '#6ee787';
+        out.textContent = 'Akses diterima (karena validasi hanya di browser!): ' + flag;
+      } else {
+        out.style.color = '#f87171';
+        out.textContent = 'Akses ditolak: role="' + role + '" bukan admin.';
+      }
+    });
+  </script>
+</body>
+</html>
